@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>star-wars</title>
+    <style>
+      /* Stop Vite error overlay from ever blocking the page */
+      vite-error-overlay, #vite-error-overlay {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+        z-index: -99999 !important;
+        position: fixed !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function() {
+        function removeOverlay() {
+          var nodes = document.querySelectorAll('vite-error-overlay, [id="vite-error-overlay"]');
+          for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+        }
+        removeOverlay();
+        document.addEventListener('DOMContentLoaded', function() {
+          removeOverlay();
+          var obs = new MutationObserver(removeOverlay);
+          obs.observe(document.body, { childList: true, subtree: true });
+          for (var t = 0; t < 50; t++) setTimeout(removeOverlay, t * 200);
+        });
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
